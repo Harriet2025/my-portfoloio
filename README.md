@@ -57,7 +57,7 @@ Messages are stored in SQLite at `$DATA_DIR/portfolio.db`. On Vercel that disk i
 
 ## Deploy on Vercel (current)
 
-The live site is one Vercel project using **Services**, configured by the root [vercel.json](vercel.json):
+The live site, [portfolio.mhdigilab.com](https://portfolio.mhdigilab.com) (DNS on Cloudflare: a DNS-only CNAME to Vercel), is one Vercel project using **Services**, configured by the root [vercel.json](vercel.json):
 
 - `frontend` (Next.js) is public and serves every route.
 - `backend` (FastAPI, entrypoint `app.main:app`) is internal. A service binding gives the frontend its URL as `BACKEND_URL`, and the `/api/*` proxy route forwards to it.

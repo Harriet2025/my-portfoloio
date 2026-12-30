@@ -9,10 +9,9 @@ const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], sty
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "500"] });
 
-// Used for link previews. On Vercel the production domain is provided automatically.
+// Used for link previews. On Vercel the site lives on its own domain.
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+  process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL ? "https://portfolio.mhdigilab.com" : "http://localhost:3000");
 const DESCRIPTION = `${PROFILE.fullName}: Computer Science student, software developer, AI automation builder and content creator based in ${PROFILE.location}.`;
 
 export const metadata: Metadata = {
