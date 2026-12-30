@@ -71,8 +71,8 @@ export const ABOUT_STORY: { kicker: string; title: string; italic: string; text:
 
 export const STATS: { value: number; suffix: string; label: string; steps?: number[]; logo?: string }[] = [
   { value: 300, suffix: "", label: "Level, B.Tech Computer Science at ATU", steps: [100, 200, 300], logo: "ATU" },
-  { value: 9, suffix: "+", label: "Projects and workflows built" },
-  { value: 6, suffix: "", label: "Live sites in production" },
+  { value: 10, suffix: "+", label: "Projects and workflows built" },
+  { value: 7, suffix: "", label: "Live sites in production" },
   { value: 2, suffix: "", label: "Brands I create content for" },
 ];
 
@@ -133,6 +133,37 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "mh-digilab",
+    title: "MH DigiLab",
+    category: "Digital skills academy",
+    year: "2026",
+    image: "/shot-mhdigilab.png",
+    tech: ["Django", "HTMX", "Alpine.js", "Tailwind CSS", "Vercel"],
+    summary: "My digital skills academy in Accra. It teaches 18 practical skills, from AI automation and graphic design to web development and digital marketing, through live classes on Google Meet, and every class ends with a real project.",
+    problem: "Many people want to work in the digital world but don't know where to start, and recorded courses leave them watching videos alone with no one to ask.",
+    architecture: "A Django site with server-rendered pages, made interactive with HTMX and Alpine.js and styled with Tailwind CSS. A skills catalogue sorts all 18 skills into four categories, with free registration, a how-it-works guide and an opportunities page. It runs on Vercel on its own domain, with DNS on Cloudflare.",
+    result: "A live academy site where learners browse the skills, register free for a class and see the jobs each skill leads to.",
+    highlights: ["18 skills in 4 categories", "Free registration", "Live classes, real projects"],
+    live: "https://mhdigilab.com/",
+    liveLabel: "mhdigilab.com",
+  },
+  {
+    slug: "daylo",
+    title: "Daylo",
+    category: "Productivity app",
+    year: "2026",
+    image: "/shot-daylo.png",
+    tech: ["React", "Vite", "Supabase", "Tailwind CSS", "Framer Motion"],
+    summary: "A private planner for goals, days, habits and money. Write a goal and Daylo breaks it into steps and puts them in your day, with a calendar, habit streaks, a money tracker, notes pages, project boards, a content planner and accountability partners.",
+    problem: "Big goals stall because they never make it into a normal day, and most people keep their plans, habits, notes and money in separate apps.",
+    architecture: "React and Vite with Tailwind and Framer Motion on the front end. Supabase provides Postgres, sign-in, storage and Edge Functions for partner invites and reminders. Changes save as you type and wait on the device when the internet drops, and it installs like an app (PWA).",
+    result: "A live app with private accounts, a year/week/day planner, habits with streaks, a Cash, MoMo and bank money tracker, project boards, points and badges, and partner sharing.",
+    highlights: ["Goals broken into daily steps", "Habits, money and notes in one place", "Works offline, installs like an app"],
+    live: "https://daylo.mhdigilab.com/",
+    liveLabel: "daylo.mhdigilab.com",
+    repo: "https://github.com/Harriet2025/plan_pulse",
+  },
+  {
     slug: "study-mate",
     title: "Study Mate",
     category: "AI learning app",
@@ -147,22 +178,6 @@ export const PROJECTS: Project[] = [
     live: "https://digi-study-mate.vercel.app/",
     liveLabel: "digi-study-mate.vercel.app",
     repo: "https://github.com/Harriet2025/Digi-Study-Mate",
-  },
-  {
-    slug: "auragoal",
-    title: "AuraGoal",
-    category: "Productivity app",
-    year: "2026",
-    image: "/shot-auragoal.png",
-    tech: ["React", "Vite", "Supabase", "Tailwind CSS", "Framer Motion"],
-    summary: "A goal tracker for weekly, monthly and yearly goals. Each goal breaks into plans you tick off, with reminders, streaks and badges, accountability partners and a journal. It installs like an app on any phone or laptop.",
-    problem: "Big goals feel vague without small, visible steps, and most planners leave out the people who help keep you accountable.",
-    architecture: "React and Vite with Tailwind and Framer Motion on the front end. Supabase provides Postgres, sign-in, storage and an Edge Function that sends partner invites, reminders and a morning email. A service worker makes it an installable PWA without ever caching anyone's personal data.",
-    result: "A live app with private accounts, progress analytics, streaks and badges, partner sharing and push reminders.",
-    highlights: ["Installable app (PWA)", "Accountability partners", "Streaks, badges and reminders"],
-    live: "https://planpulse-zeta.vercel.app/",
-    liveLabel: "planpulse-zeta.vercel.app",
-    repo: "https://github.com/Harriet2025/plan_pulse",
   },
   {
     slug: "atu-connect",
