@@ -77,7 +77,7 @@ export default function Hero() {
         <div data-copy className="order-2 md:order-1">
           <motion.p {...show(0)} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-bold uppercase tracking-[.18em] text-ink/80 sm:text-[13px]">
             <span>{PROFILE.role}</span>
-            <span className="text-gold" aria-hidden="true">·</span>
+            <span className="hidden text-gold sm:inline" aria-hidden="true">·</span>
             {/* A live location pin: it bobs while a signal ring pulses underneath */}
             <span className="flex items-center gap-2">
               <span className="relative grid h-5 w-5 place-items-center" aria-hidden="true">
@@ -92,7 +92,7 @@ export default function Hero() {
           </motion.p>
 
           {/* The name, set large like a magazine masthead */}
-          <h1 aria-label={PROFILE.name} className="mt-5 font-serif text-[clamp(3.6rem,8.4vw,7.6rem)] font-normal leading-[.9] tracking-[-.035em] text-ink">
+          <h1 aria-label={PROFILE.name} className="mt-5 font-serif text-[clamp(3.4rem,min(7.4vw,11svh),6.6rem)] font-normal leading-[.9] tracking-[-.035em] text-ink">
             <SplitText text={FIRST} by="char" play={ready} stagger={0.045} className="block" />
             <SplitText text={REST.join(" ")} by="char" play={ready} delay={0.25} stagger={0.045} className="block pl-[.9em]" />
           </h1>
@@ -159,7 +159,7 @@ export default function Hero() {
           </motion.div>
 
           {/* Little note card: it hangs off the lower corner, clear of the face */}
-          <motion.div data-note initial={{ opacity: 0, y: 30, rotate: 0 }} animate={ready ? { opacity: 1, y: 0, rotate: -4 } : {}} transition={{ duration: 1, delay: 1.2, ease: EASE }} className="absolute -bottom-10 -left-3 w-44 rounded-xl border border-line bg-paper/95 p-3.5 shadow-[0_18px_40px_-20px_rgba(42,32,36,.45)] backdrop-blur sm:-left-8 sm:w-52 sm:p-4 md:hidden lg:-left-12 lg:block lg:w-56">
+          <motion.div data-note initial={{ opacity: 0, y: 30, rotate: 0 }} animate={ready ? { opacity: 1, y: 0, rotate: -4 } : {}} transition={{ duration: 1, delay: 1.2, ease: EASE }} className="absolute -bottom-16 -left-3 w-44 rounded-xl border border-line bg-paper/95 p-3.5 shadow-[0_18px_40px_-20px_rgba(42,32,36,.45)] backdrop-blur sm:-bottom-10 sm:-left-8 sm:w-52 sm:p-4 md:hidden lg:-left-12 lg:block lg:w-56">
             <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.16em] text-sage">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inset-0 animate-ping rounded-full bg-sage/60" />

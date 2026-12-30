@@ -164,7 +164,6 @@ function StoryCard({ story: s, index, total }: { story: Story; index: number; to
             <span className={t.accent}>
               {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </span>
-            <span className="h-px w-8 bg-current opacity-40" />
             {s.kicker}
           </p>
           <h3 data-rise className={`mt-3 font-serif text-[clamp(1.7rem,min(4.2vw,6.2svh),3.6rem)] font-light leading-[1.04] tracking-[-.01em] ${t.ink}`}>
@@ -204,8 +203,7 @@ function StoryVisual({ story: s }: { story: Story }) {
   if (s.visual === "portrait") {
     return (
       <div className="relative mx-auto aspect-[4/5] h-[clamp(110px,21svh,200px)] md:h-[min(50svh,400px)]">
-        <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-full border border-gold/70" aria-hidden="true" />
-        <div className="relative h-full overflow-hidden rounded-t-full bg-paper-3">
+        <div className="relative h-full overflow-hidden rounded-[22px] bg-paper-3">
           <div data-aphoto className="absolute inset-0">
             <Image src={PROFILE.headshot} alt={`Portrait of ${PROFILE.name}`} fill sizes="(min-width:768px) 300px, 45vw" className="object-cover object-[50%_22%]" />
           </div>
