@@ -110,9 +110,7 @@ export default function About() {
                 <>
                   Next <span className="text-wine">· {ABOUT_STORY[active + 1].kicker}</span>
                 </>
-              ) : (
-                "Keep scrolling"
-              )}
+              ) : null}
             </p>
             <div className="-ml-1.5 flex items-center sm:ml-0">
               {ABOUT_STORY.map((st, k) => (

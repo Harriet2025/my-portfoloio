@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { MARQUEE } from "@/content/site";
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
-/** Large italic words that drift sideways, speeding up and changing direction with your scroll. */
+/** Large numbered phrases that drift sideways, speeding up and changing direction with your scroll. */
 export default function Marquee({ items = MARQUEE }: { items?: readonly string[] }) {
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -39,9 +39,10 @@ export default function Marquee({ items = MARQUEE }: { items?: readonly string[]
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0 items-center">
             {row.map((t, i) => (
-              <span key={`${copy}-${i}`} className="flex items-center font-serif text-[clamp(2.2rem,5.5vw,4.6rem)] font-light leading-none">
-                <span className={`px-7 ${i % 2 ? "soft-italic text-wine" : "text-ink/80"}`}>{t}</span>
-                <span className="text-[0.45em] text-gold">❦</span>
+              // Each phrase carries its number, like an entry on a magazine's contents page.
+              <span key={`${copy}-${i}`} className="flex items-start pl-6 pr-10 font-serif text-[clamp(2.2rem,5.5vw,4.6rem)] leading-none sm:pr-14">
+                <span className={i % 2 ? "soft-italic text-wine" : "text-ink/85"}>{t}</span>
+                <span className="ml-2.5 mt-[.2em] font-sans text-[11px] font-bold tracking-[.14em] text-gold sm:text-[13px]">{String((i % items.length) + 1).padStart(2, "0")}</span>
               </span>
             ))}
           </div>

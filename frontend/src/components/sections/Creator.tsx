@@ -59,9 +59,6 @@ export default function Creator() {
               <SplitText text="Behind" /> <SplitText text="the camera" className="soft-italic text-wine" delay={0.08} />
             </h2>
           </div>
-          <p className="max-w-[44ch] text-ink-soft">
-            Away from the code, I create content about student lifestyle and tech, partner with brands as an influencer and creator, and teach other people how to make content of their own.
-          </p>
         </div>
 
         <ul data-rack className="relative mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
@@ -129,11 +126,7 @@ function Magazine({ role: r }: { role: CreatorRole }) {
           {r.masthead}
         </p>
 
-        {!r.portrait && (
-          <p aria-hidden="true" className="soft-italic mt-auto font-serif text-[clamp(60px,38cqw,150px)] leading-none opacity-20" style={{ color: t.accent }}>
-            ❦
-          </p>
-        )}
+        {!r.portrait && <div aria-hidden="true" className="mt-auto" />}
 
         <div className={`${r.portrait ? "mt-auto" : ""} text-[#f7f2ea]`}>
           <p className="soft-italic font-serif text-[clamp(16px,8.5cqw,30px)] leading-[1.05]" style={{ color: r.portrait ? "#f7f2ea" : t.accent }}>

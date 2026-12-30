@@ -61,7 +61,6 @@ export default function Skills() {
           <h2 className="font-serif text-[clamp(2.4rem,5vw,4.4rem)] font-light leading-[1.05]">
             <SplitText text="What's in my" /> <SplitText text="toolkit" className="soft-italic text-wine" delay={0.1} />
           </h2>
-          <p className="max-w-[40ch] text-[15px] font-medium text-ink/70">The tools I reach for every day, and how confident I am with each one. Tap a skill to see more.</p>
         </div>
       </div>
 

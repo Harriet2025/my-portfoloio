@@ -31,10 +31,7 @@ export default function TypeCover({ project }: { project: Project }) {
         )}
 
         <div>
-          <p className="text-[clamp(14px,6cqw,26px)]" style={{ color: t.accent }} aria-hidden="true">
-            ❦
-          </p>
-          <p className="mt-[2cqw] font-serif text-[clamp(22px,13cqw,64px)] font-light leading-none">{project.title}</p>
+          <p className="font-serif text-[clamp(22px,13cqw,64px)] font-light leading-none">{project.title}</p>
           {project.cover?.tagline && (
             <p className="soft-italic mx-auto mt-[3cqw] max-w-[22ch] font-serif text-[clamp(12px,6cqw,26px)] leading-snug" style={{ color: t.accent }}>
               {project.cover.tagline}

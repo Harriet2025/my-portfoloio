@@ -14,7 +14,7 @@ export default function ProjectArt({ workflow }: { workflow: keyof typeof WORKFL
         {wf.nodes.map((n) => (
           <g key={n.id} transform={`translate(${n.x} ${n.y})`}>
             <rect x="-58" y="-22" width="116" height="44" rx="22" fill={n.kind === "error" ? "#33242a" : "#f7f2ea"} stroke="#d4a19c" strokeOpacity={n.kind === "error" ? 1 : 0} />
-            <text y="5" textAnchor="middle" fontSize="14" fill={n.kind === "error" ? "#f7f2ea" : "#2a2024"} fontFamily="var(--font-fraunces), serif">
+            <text y="5" textAnchor="middle" fontSize="14" fill={n.kind === "error" ? "#f7f2ea" : "#2a2024"} fontFamily="var(--font-display), serif">
               {n.label}
             </text>
           </g>

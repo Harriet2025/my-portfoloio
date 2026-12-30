@@ -66,10 +66,6 @@ export default function Projects() {
               <SplitText text="The" /> <SplitText text="bookshelf" className="soft-italic text-wine" delay={0.08} />
             </h2>
           </div>
-          <p className="max-w-[36ch] text-ink-soft">
-            <span className="hidden lg:inline">Keep scrolling to walk along the shelf. Hover a book to open its cover.</span>
-            <span className="lg:hidden">Swipe along the shelf.</span> Each one opens into a full case study.
-          </p>
         </div>
 
         <div className="relative">
@@ -90,7 +86,6 @@ export default function Projects() {
         </div>
 
         <div className="mx-auto mt-6 hidden w-full max-w-[1240px] items-center gap-4 px-8 lg:flex [@media(max-height:640px)]:hidden" aria-hidden="true">
-          <span className="soft-italic font-serif text-sm text-ink-soft">Shelf</span>
           <div className="h-px flex-1 bg-line">
             <div data-progress className="h-px origin-left scale-x-0 bg-wine" />
           </div>

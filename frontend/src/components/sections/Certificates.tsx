@@ -38,7 +38,6 @@ export default function Certificates() {
             Framed <span className="soft-italic text-wine">on the wall</span>
           </h3>
         </div>
-        <p className="max-w-[40ch] text-ink-soft">Courses I&apos;ve completed in AI automation. Click a frame to see the certificate up close.</p>
       </div>
 
       <ul className="mt-16 grid gap-16 md:grid-cols-2 md:gap-12">
