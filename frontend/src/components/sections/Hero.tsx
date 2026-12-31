@@ -63,12 +63,12 @@ export default function Hero() {
           </motion.p>
 
           {/* One plain statement: the name in full ink, what she does in a softer tone. */}
-          <h1 className="mt-6 font-serif text-[clamp(2.5rem,4.9vw,4.6rem)] font-medium leading-[1.03] tracking-[-.025em] text-ink">
+          <h1 className="mt-6 font-serif text-[clamp(2.3rem,3.7vw,3.6rem)] font-medium leading-[1.07] tracking-[-.022em] text-ink">
             <SplitText text={PROFILE.name} play={ready} stagger={0.06} />{" "}
-            <SplitText text="builds web apps, designs AI workflows and creates content, from Accra." play={ready} delay={0.18} stagger={0.035} className="text-ink/45" />
+            <SplitText text="builds web apps, designs AI workflows and creates content, from Accra." play={ready} delay={0.18} stagger={0.035} className="text-[#9a6f7b]" />
           </h1>
 
-          <motion.p {...show(0.75)} className="mt-6 max-w-[48ch] text-[16px] font-medium leading-relaxed text-ink/80 sm:text-[17px]">
+          <motion.p {...show(0.75)} className="mt-5 max-w-[48ch] text-[16px] font-medium leading-relaxed text-ink/80 sm:text-[17px]">
             Level 300 Computer Science student at Accra Technical University. I ship full-stack products, automate work with n8n, and create student-life and tech content for my channel and for brands.
           </motion.p>
 
