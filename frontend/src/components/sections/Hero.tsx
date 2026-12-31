@@ -2,53 +2,24 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { Fragment, useEffect, useRef, useState } from "react";
-import { HERO_WORDS, PROFILE } from "@/content/site";
+import { useRef } from "react";
+import { PROFILE, PROJECTS } from "@/content/site";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 import { usePageTransition } from "@/components/providers/Transition";
 import { scrollToId, useLenis } from "@/components/providers/SmoothScroll";
 import SplitText from "@/components/ui/SplitText";
+import TransitionLink from "@/components/ui/TransitionLink";
 import Icon from "@/components/ui/Icon";
 import { SOCIAL_BG, SocialMark } from "@/components/ui/Logo";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const [FIRST, ...REST] = PROFILE.name.split(" ");
-
-/** A loose, hand-drawn ink loop that circles one phrase. It overshoots where it closes, like a pen mark. */
-function InkLoop({ on }: { on: boolean }) {
-  return (
-    <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute -inset-x-[.4em] -inset-y-[.28em] h-[calc(100%+.56em)] w-[calc(100%+.8em)] overflow-visible text-wine">
-      <motion.path
-        d="M30 9 C 70 1, 165 2, 192 22 C 206 36, 170 55, 100 56 C 40 57, 4 47, 7 30 C 9 16, 40 6, 82 5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
-        initial={false}
-        animate={on ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
-        transition={on ? { pathLength: { duration: 0.7, ease: EASE, delay: 0.15 }, opacity: { duration: 0.1 } } : { duration: 0.3 }}
-      />
-    </svg>
-  );
-}
+/** The products that are live right now, shown under the headline. */
+const LIVE = ["daylo", "mh-digilab", "study-mate"].flatMap((slug) => PROJECTS.filter((p) => p.slug === slug));
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const { ready } = usePageTransition();
   const lenis = useLenis();
-  const [word, setWord] = useState(-1);
-
-  // Once the page is in, the ink loop moves from one phrase to the next.
-  useEffect(() => {
-    if (!ready) return;
-    const start = setTimeout(() => setWord(0), 1300);
-    const t = setInterval(() => setWord((w) => (w + 1) % HERO_WORDS.length), 2600);
-    return () => {
-      clearTimeout(start);
-      clearInterval(t);
-    };
-  }, [ready]);
 
   useGSAP(
     () => {
@@ -72,7 +43,7 @@ export default function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[42rem] w-[42rem] rounded-full bg-blush/70 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -left-60 bottom-0 h-[30rem] w-[30rem] rounded-full bg-sage-soft/60 blur-3xl" />
 
-      <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-28 px-5 pb-20 sm:px-8 md:grid-cols-[1.3fr_.7fr] md:gap-8 lg:min-h-[calc(100svh-7rem)] lg:grid-cols-[1.1fr_.9fr]">
+      <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-28 px-5 pb-20 sm:px-8 md:grid-cols-[1.3fr_.7fr] md:gap-10 lg:min-h-[calc(100svh-7rem)] lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
         {/* Words */}
         <div data-copy className="order-2 md:order-1">
           <motion.p {...show(0)} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-bold uppercase tracking-[.18em] text-ink/80 sm:text-[13px]">
@@ -91,31 +62,42 @@ export default function Hero() {
             </span>
           </motion.p>
 
-          {/* The name, set large like a magazine masthead */}
-          <h1 aria-label={PROFILE.name} className="mt-5 font-serif text-[clamp(3.4rem,min(7.4vw,11svh),6.6rem)] font-normal leading-[.9] tracking-[-.035em] text-ink">
-            <SplitText text={FIRST} by="char" play={ready} stagger={0.045} className="block" />
-            <SplitText text={REST.join(" ")} by="char" play={ready} delay={0.25} stagger={0.045} className="block pl-[.9em]" />
+          {/* One plain statement: the name in full ink, what she does in a softer tone. */}
+          <h1 className="mt-6 font-serif text-[clamp(2.5rem,4.9vw,4.6rem)] font-medium leading-[1.03] tracking-[-.025em] text-ink">
+            <SplitText text={PROFILE.name} play={ready} stagger={0.06} />{" "}
+            <SplitText text="builds web apps, designs AI workflows and creates content, from Accra." play={ready} delay={0.18} stagger={0.035} className="text-ink/45" />
           </h1>
 
-          {/* What I do, as one sentence. A pen loop circles each part in turn. */}
-          <motion.p {...show(0.55)} className="mt-7 max-w-[30ch] font-serif text-[clamp(1.3rem,2.1vw,1.75rem)] leading-[1.6] text-ink">
-            I{" "}
-            {HERO_WORDS.map((w, i) => (
-              <Fragment key={w}>
-                <span className="relative inline-block whitespace-nowrap">
-                  {w}
-                  <InkLoop on={i === word} />
-                </span>
-                {i < HERO_WORDS.length - 2 ? ", " : i === HERO_WORDS.length - 2 ? " and " : "."}
-              </Fragment>
-            ))}
+          <motion.p {...show(0.75)} className="mt-6 max-w-[48ch] text-[16px] font-medium leading-relaxed text-ink/80 sm:text-[17px]">
+            Level 300 Computer Science student at Accra Technical University. I ship full-stack products, automate work with n8n, and create student-life and tech content for my channel and for brands.
           </motion.p>
 
-          <motion.p {...show(0.85)} className="mt-5 max-w-[46ch] text-[16px] font-medium leading-relaxed text-ink/80 sm:text-[17px]">
-            Computer Science student at Accra Technical University. I build full-stack web apps and n8n AI workflows, and I create student-life and tech content for my own channel and for brands.
-          </motion.p>
+          {/* What's live right now: real products, each with a tiny screenshot */}
+          <motion.div {...show(0.9)} className="mt-7">
+            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.18em] text-sage">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inset-0 animate-ping rounded-full bg-sage/60" />
+                <span className="relative h-2 w-2 rounded-full bg-sage" />
+              </span>
+              Live now
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-2.5">
+              {LIVE.map((p, i) => (
+                <motion.li key={p.slug} initial={{ opacity: 0, y: 10 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 1 + i * 0.1, ease: EASE }}>
+                  <TransitionLink href={`/projects/${p.slug}`} label={p.title} aria-label={`${p.title}: ${p.category}`} className="group flex items-center gap-2.5 rounded-full border border-line bg-[#fffdf8]/80 py-1.5 pl-1.5 pr-4 shadow-[0_6px_18px_-12px_rgba(42,32,36,.5)] transition-all duration-300 hover:-translate-y-0.5 hover:border-wine/40 hover:shadow-[0_12px_24px_-12px_rgba(123,45,67,.55)]">
+                    <span className="relative h-7 w-7 overflow-hidden rounded-full bg-paper-3 ring-1 ring-line">
+                      {p.image && <Image src={p.image} alt="" fill sizes="28px" className="object-cover object-left-top" />}
+                    </span>
+                    <span className="text-[14px] font-semibold text-ink">{p.title}</span>
+                    <span className="hidden text-[13px] text-ink-soft sm:inline">{p.category}</span>
+                    <Icon name="arrow" size={14} className="-rotate-45 text-ink-soft transition-all duration-300 group-hover:rotate-0 group-hover:text-wine" />
+                  </TransitionLink>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
 
-          <motion.div {...show(1)} className="mt-8 flex flex-wrap items-center gap-3">
+          <motion.div {...show(1.1)} className="mt-8 flex flex-wrap items-center gap-3">
             <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} type="button" onClick={() => scrollToId(lenis, "work")} className="group inline-flex items-center gap-3 rounded-full bg-wine px-7 py-3.5 font-semibold text-paper shadow-[0_10px_30px_-12px_rgba(123,45,67,.6)] transition-colors hover:bg-ink">
               Browse my work
               <Icon name="arrow" size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -123,25 +105,24 @@ export default function Hero() {
             <motion.a whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} href={PROFILE.cv} download className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-[#fffdf8] px-6 py-3.5 font-semibold text-ink transition-colors hover:border-wine hover:text-wine">
               <Icon name="download" size={17} /> Download CV
             </motion.a>
-          </motion.div>
-
-          {/* Social links: just the icons */}
-          <motion.div {...show(1.15)} className="mt-6 flex items-center gap-3">
-            {PROFILE.socials.map((s) => (
-              <motion.a
-                key={s.label}
-                whileHover={{ y: -4, rotate: -8, scale: 1.08 }}
-                whileTap={{ scale: 0.92 }}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${s.label}: ${s.handle}`}
-                title={s.label}
-                className={`grid h-12 w-12 place-items-center rounded-full ${SOCIAL_BG[s.icon]} shadow-[0_10px_22px_-10px_rgba(42,32,36,.7)] ring-2 ring-paper transition-shadow hover:shadow-[0_14px_26px_-8px_rgba(42,32,36,.75)]`}
-              >
-                <SocialMark name={s.icon} size={20} />
-              </motion.a>
-            ))}
+            {/* Social links: just the icons */}
+            <span className="flex items-center gap-2.5 sm:ml-2">
+              {PROFILE.socials.map((s) => (
+                <motion.a
+                  key={s.label}
+                  whileHover={{ y: -4, rotate: -8, scale: 1.08 }}
+                  whileTap={{ scale: 0.92 }}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${s.label}: ${s.handle}`}
+                  title={s.label}
+                  className={`grid h-11 w-11 place-items-center rounded-full ${SOCIAL_BG[s.icon]} shadow-[0_10px_22px_-10px_rgba(42,32,36,.7)] ring-2 ring-paper transition-shadow hover:shadow-[0_14px_26px_-8px_rgba(42,32,36,.75)]`}
+                >
+                  <SocialMark name={s.icon} size={18} />
+                </motion.a>
+              ))}
+            </span>
           </motion.div>
         </div>
 

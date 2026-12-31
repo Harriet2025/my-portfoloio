@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, JetBrains_Mono, Manrope } from "next/font/google";
+import { JetBrains_Mono, Manrope, Newsreader } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/providers/Providers";
 import Nav from "@/components/layout/Nav";
 import { PROFILE } from "@/content/site";
 
-// Display serif: a high-contrast fashion-magazine face. Its optical-size axis keeps small text sturdy.
-const display = Bodoni_Moda({ variable: "--font-display", subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"] });
+// Display serif: a sturdy editorial face. Its optical-size axis tightens it at headline sizes.
+const display = Newsreader({ variable: "--font-display", subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"] });
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "500"] });
 

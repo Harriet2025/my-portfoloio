@@ -266,7 +266,7 @@ function Colophon() {
       <div className="flex flex-col items-center border-t border-line pt-12 text-center">
         <p className="soft-italic font-serif text-2xl">Colophon</p>
         <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-ink-soft">
-          Set in Bodoni Moda and Manrope. Built with Next.js, React, GSAP, Motion and Lenis, with a Python (FastAPI) backend. Designed and written by {PROFILE.fullName}, © {new Date().getFullYear()}.
+          Set in Newsreader and Manrope. Built with Next.js, React, GSAP, Motion and Lenis, with a Python (FastAPI) backend. Designed and written by {PROFILE.fullName}, © {new Date().getFullYear()}.
         </p>
         <button type="button" onClick={() => scrollToId(lenis, "top")} className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-wine hover:text-ink">
           Back to the first page <Icon name="up" size={14} className="-rotate-45" />

@@ -27,7 +27,6 @@ export const NAV = [
 ] as const;
 
 /* The rotating phrase in the hero: "I ___" */
-export const HERO_WORDS = ["build web applications", "design AI workflows", "create content", "teach new creators"];
 
 /* Words that flow along the gold thread under the hero. */
 export const MARQUEE = ["Web applications", "Content creation", "AI workflows", "Student life & tech", "Thoughtful databases", "Brand storytelling", "n8n automations", "Teaching creators"];
