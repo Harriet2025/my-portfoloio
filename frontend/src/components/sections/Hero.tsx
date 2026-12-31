@@ -72,12 +72,12 @@ export default function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[42rem] w-[42rem] rounded-full bg-blush/70 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -left-60 bottom-0 h-[30rem] w-[30rem] rounded-full bg-sage-soft/60 blur-3xl" />
 
-      <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-14 px-5 pb-20 sm:px-8 md:grid-cols-[1.3fr_.7fr] md:gap-8 lg:min-h-[calc(100svh-7rem)] lg:grid-cols-[1.1fr_.9fr]">
+      <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-28 px-5 pb-20 sm:px-8 md:grid-cols-[1.3fr_.7fr] md:gap-8 lg:min-h-[calc(100svh-7rem)] lg:grid-cols-[1.1fr_.9fr]">
         {/* Words */}
         <div data-copy className="order-2 md:order-1">
           <motion.p {...show(0)} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-bold uppercase tracking-[.18em] text-ink/80 sm:text-[13px]">
             <span>{PROFILE.role}</span>
-            <span className="hidden text-gold sm:inline" aria-hidden="true">·</span>
+            <span className="hidden text-gold lg:inline" aria-hidden="true">·</span>
             {/* A live location pin: it bobs while a signal ring pulses underneath */}
             <span className="flex items-center gap-2">
               <span className="relative grid h-5 w-5 place-items-center" aria-hidden="true">

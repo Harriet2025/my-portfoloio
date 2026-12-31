@@ -204,7 +204,7 @@ function StoryVisual({ story: s }: { story: Story }) {
     return (
       <div className="relative mx-auto aspect-[4/5] h-[clamp(110px,21svh,200px)] md:h-[min(50svh,400px)]">
         <div className="relative h-full overflow-hidden rounded-[22px] bg-paper-3">
-          <div data-aphoto className="absolute inset-0">
+          <div data-aphoto className="absolute inset-x-0 top-0 -bottom-[12%]">
             <Image src={PROFILE.headshot} alt={`Portrait of ${PROFILE.name}`} fill sizes="(min-width:768px) 300px, 45vw" className="object-cover object-[50%_22%]" />
           </div>
         </div>
