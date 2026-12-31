@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Manrope, Newsreader } from "next/font/google";
+import { Fraunces, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/providers/Providers";
 import Nav from "@/components/layout/Nav";
 import { PROFILE } from "@/content/site";
 
-// Display serif: a sturdy editorial face. Its optical-size axis tightens it at headline sizes.
-const display = Newsreader({ variable: "--font-display", subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"] });
+const display = Fraunces({ variable: "--font-display", subsets: ["latin"], style: ["normal", "italic"], axes: ["SOFT", "WONK", "opsz"] });
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "500"] });
 

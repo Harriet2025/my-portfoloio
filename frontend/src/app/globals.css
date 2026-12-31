@@ -77,10 +77,10 @@ html.lenis body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* The display serif's italic, used for the one emphasised word in a heading */
+/* Fraunces' soft, slightly quirky italic */
 .soft-italic {
   font-style: italic;
-  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
 }
 
 /* Lined index-card paper */

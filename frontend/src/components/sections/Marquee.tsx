@@ -40,7 +40,7 @@ export default function Marquee({ items = MARQUEE }: { items?: readonly string[]
           <div key={copy} className="flex shrink-0 items-center">
             {row.map((t, i) => (
               // Each phrase carries its number, like an entry on a magazine's contents page.
-              <span key={`${copy}-${i}`} className="flex items-start pl-6 pr-10 font-serif text-[clamp(2.2rem,5.5vw,4.6rem)] leading-none sm:pr-14">
+              <span key={`${copy}-${i}`} className="flex items-start pl-6 pr-10 font-serif text-[clamp(2.2rem,5.5vw,4.6rem)] font-light leading-none sm:pr-14">
                 <span className={i % 2 ? "soft-italic text-wine" : "text-ink/85"}>{t}</span>
                 <span className="ml-2.5 mt-[.2em] font-sans text-[11px] font-bold tracking-[.14em] text-gold sm:text-[13px]">{String((i % items.length) + 1).padStart(2, "0")}</span>
               </span>

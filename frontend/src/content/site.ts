@@ -68,6 +68,8 @@ export const ABOUT_STORY: { kicker: string; title: string; italic: string; text:
   },
 ];
 
+export const HERO_WORDS = ["build web applications", "design AI workflows", "create content", "teach new creators"];
+
 export const STATS: { value: number; suffix: string; label: string; steps?: number[]; logo?: string }[] = [
   { value: 300, suffix: "", label: "Level, B.Tech Computer Science at ATU", steps: [100, 200, 300], logo: "ATU" },
   { value: 10, suffix: "+", label: "Projects and workflows built" },
